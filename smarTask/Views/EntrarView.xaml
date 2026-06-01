@@ -1,0 +1,50 @@
+﻿<Window x:Class="smarTask.Views.EntrarView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:smarTask.Views"
+        mc:Ignorable="d"
+        Title="EntrarView" Height="450" Width="800">
+    <Grid>
+        <StackPanel HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
+
+            <TextBlock Text="SmartTask"
+                       FontFamily="Verdana"
+                       FontSize="36"
+                       FontWeight="Bold"
+                       FontStyle="Italic"
+                       Foreground="White"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,50"/>
+
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Center">
+
+                <Button Content="Entrar"
+                        Width="150"
+                        Height="60"
+                        Margin="0,0,10,0"
+                        Background="DodgerBlue"
+                        Foreground="White"
+                        FontFamily="Tahoma"
+                        FontSize="14"
+                        FontWeight="Bold"
+                        Command="{Binding EntrarCommand}"/>
+
+                <Button Content="Cerrar"
+                        Width="150"
+                        Height="60"
+                        Background="DodgerBlue"
+                        Foreground="White"
+                        FontFamily="Tahoma"
+                        FontSize="14"
+                        FontWeight="Bold"
+                        Command="{Binding CerrarCommand}"/>
+
+            </StackPanel>
+
+        </StackPanel>
+    </Grid>
+</Window>

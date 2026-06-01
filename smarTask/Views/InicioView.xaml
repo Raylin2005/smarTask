@@ -1,0 +1,106 @@
+﻿<Window x:Class="smarTask.Views.InicioView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:smarTask.Views"
+        mc:Ignorable="d"
+        Title="InicioView" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="100"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- HEADER -->
+        <Border Background="LightSkyBlue"
+                Grid.Row="0">
+
+            <Grid>
+
+                <TextBlock Text="Inicio"
+                           FontFamily="Bookman Old Style"
+                           FontSize="30"
+                           FontWeight="Bold"
+                           Foreground="White"
+                           VerticalAlignment="Center"
+                           Margin="30,0,0,0"/>
+
+                <Button Content="Atrás"
+                        Width="120"
+                        Height="35"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Margin="0,0,20,0"
+                        Command="{Binding AtrasCommand}"/>
+
+            </Grid>
+
+        </Border>
+
+        <!-- FILTROS -->
+        <StackPanel Grid.Row="1"
+                    Orientation="Horizontal"
+                    Margin="20">
+
+            <TextBlock Text="Filtrar por prioridad"
+                       VerticalAlignment="Center"
+                       Margin="0,0,10,0"/>
+
+            <ComboBox Width="120"
+                      ItemsSource="{Binding Prioridades}"
+                      SelectedItem="{Binding PrioridadSeleccionada}"/>
+
+            <TextBlock Text="Filtrar por fecha"
+                       Margin="20,0,10,0"
+                       VerticalAlignment="Center"/>
+
+            <DatePicker SelectedDate="{Binding FechaSeleccionada}"/>
+
+        </StackPanel>
+
+        <!-- CONTENIDO -->
+        <Grid Grid.Row="2"
+              Margin="20">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="160"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- BOTONES -->
+            <StackPanel Grid.Column="0"
+                        VerticalAlignment="Top">
+
+                <Button Content="Nueva Tarea"
+                        Margin="0,0,0,10"
+                        Command="{Binding NuevaTareaCommand}"/>
+
+                <Button Content="Ver"
+                        Margin="0,0,0,10"
+                        Command="{Binding VerCommand}"/>
+
+                <Button Content="Editar"
+                        Margin="0,0,0,10"
+                        Command="{Binding EditarCommand}"/>
+
+                <Button Content="Eliminar"
+                        Margin="0,0,0,10"
+                        Command="{Binding EliminarCommand}"/>
+
+                <Button Content="Refrescar"
+                        Command="{Binding RefrescarCommand}"/>
+
+            </StackPanel>
+
+            <!-- DATAGRID -->
+            <DataGrid Grid.Column="1"
+                      ItemsSource="{Binding Tareas}"
+                      SelectedItem="{Binding TareaSeleccionada}"
+                      IsReadOnly="True"
+                      AutoGenerateColumns="True"/>
+
+        </Grid>
+    </Grid>
+</Window>
